@@ -1,0 +1,383 @@
+/* Positions follow the PowerPoint master (960 x 540 pt). */
+
+/* ---------- cover ---------- */
+.rx-cover-logo {
+  position: absolute;
+  left: 28px;
+  top: 34px;
+  width: 275px;
+  height: 76px;
+}
+
+.rx-cover-body {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 110px;
+  display: flex;
+  flex-direction: column;
+}
+
+.slidev-layout.rx-cover h1 {
+  font-size: 44px;
+  line-height: 1.15;
+  max-width: 760px;
+}
+
+.slidev-layout.rx-cover h2 {
+  font-family: var(--rx-font-body);
+  font-size: 28px;
+  margin: 13px 0 0;
+}
+
+.slidev-layout.rx-cover p {
+  font-size: 12px;
+  margin: 24px 0 0;
+}
+
+.slidev-layout.rx-cover h2 + p {
+  margin-top: 18px;
+}
+
+/* ---------- section ---------- */
+.rx-section-body {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 0;
+  bottom: 43px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rx-section-body.rx-has-number {
+  top: 241px;
+  bottom: auto;
+  justify-content: flex-start;
+}
+
+.rx-section-number {
+  height: 73px;
+  display: flex;
+  align-items: flex-end;
+  font-size: 60px;
+  line-height: 1;
+  color: var(--rx-turquoise);
+}
+
+.rx-bg-turquoise .rx-section-number {
+  color: #fff;
+}
+
+.slidev-layout.rx-section h1 {
+  font-size: 44px;
+  line-height: 1.15;
+}
+
+.rx-section-number + h1 {
+  margin-top: 14px;
+}
+
+.slidev-layout.rx-section p {
+  font-size: 18px;
+  margin-top: 12px;
+}
+
+/* ---------- agenda ---------- */
+.rx-agenda-body {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 34px;
+  bottom: 43px;
+  display: grid;
+  grid-template-columns: 468px 1fr;
+  align-items: center;
+}
+
+.slidev-layout.rx-agenda h1 {
+  font-size: 44px;
+}
+
+.slidev-layout.rx-agenda ol {
+  max-width: 291px;
+  margin: 0;
+}
+
+.slidev-layout.rx-agenda ol > li {
+  padding: 0;
+  margin: 0 0 41px;
+  font-size: 18px;
+}
+
+.slidev-layout.rx-agenda ol > li:last-child {
+  margin-bottom: 0;
+}
+
+.slidev-layout.rx-agenda ol > li::before {
+  position: static;
+  display: block;
+  font-size: 24px;
+  line-height: 26px;
+  padding-bottom: 7px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--rx-turquoise);
+  color: var(--rx-turquoise);
+}
+
+/* AGENDA_8 LISTINGS: two columns once there are more than four items */
+.slidev-layout.rx-agenda ol:has(> li:nth-child(5)) {
+  max-width: none;
+  display: grid;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  column-gap: 24px;
+}
+
+.slidev-layout.rx-agenda ol:has(> li:nth-child(5)) > li {
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.slidev-layout.rx-agenda ol:has(> li:nth-child(5)) > li::before {
+  font-size: 18px;
+  line-height: 20px;
+  padding-bottom: 5px;
+  margin-bottom: 6px;
+}
+
+/* ---------- center ---------- */
+.rx-center-body {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 34px;
+  bottom: 43px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.slidev-layout.rx-center h1 {
+  margin-bottom: 16px;
+}
+
+/* ---------- columns ---------- */
+.rx-header > h1:first-child {
+  min-height: 34px;
+  margin-bottom: 12px;
+}
+
+.rx-header > h1:only-child {
+  margin-bottom: 51px;
+}
+
+.rx-header:not(:has(> h1:only-child)) {
+  margin-bottom: 20px;
+}
+
+.rx-cols-grid {
+  flex: 1;
+  display: grid;
+  column-gap: 26px;
+  align-content: start;
+}
+
+.rx-col > :first-child {
+  margin-top: 0;
+}
+
+/* ---------- text box + image ---------- */
+.rx-split-image {
+  left: var(--rx-panel);
+}
+
+.rx-split-left .rx-split-image {
+  left: 0;
+  right: var(--rx-panel);
+}
+
+.rx-split-panel {
+  position: absolute;
+  top: 34px;
+  bottom: 43px;
+  left: 28px;
+  width: calc(var(--rx-panel) - 48px);
+  display: flex;
+  flex-direction: column;
+}
+
+.rx-split-left .rx-split-panel {
+  left: calc(960px - var(--rx-panel) + 28px);
+}
+
+.slidev-layout.rx-split h1 {
+  margin-bottom: 30px;
+}
+
+.slidev-layout.rx-split:is(.rx-bg-black, .rx-bg-purple) h1 {
+  color: var(--rx-turquoise);
+}
+
+/* ---------- full image ---------- */
+.rx-image-dark .rx-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.85) 0%, rgb(0 0 0 / 0.55) 35%, rgb(0 0 0 / 0) 65%);
+}
+
+.slidev-layout.rx-image-dark {
+  color: #fff;
+}
+
+.rx-image .rx-content {
+  right: auto;
+  width: 400px;
+}
+
+.slidev-layout.rx-image-dark h1 {
+  color: var(--rx-turquoise);
+}
+
+.slidev-layout.rx-image h1 {
+  margin-bottom: 30px;
+}
+
+.slidev-layout.rx-image-dark :is(ul, ol) > li::before {
+  color: var(--rx-turquoise);
+}
+
+/* ---------- quote ---------- */
+.rx-quote-mark {
+  position: absolute;
+  left: 240px;
+  top: 167px;
+  width: 480px;
+  height: 206px;
+}
+
+.rx-quote-body {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 0;
+  bottom: 43px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slidev-layout.rx-quote h1 {
+  font-size: 44px;
+  line-height: 1.15;
+}
+
+.slidev-layout.rx-quote blockquote {
+  border: 0;
+  padding: 0;
+  font-family: var(--rx-font-heading);
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.slidev-layout.rx-quote p {
+  font-size: 18px;
+  margin-top: 13px;
+}
+
+.slidev-layout.rx-quote blockquote p {
+  font-size: inherit;
+  margin: 0;
+}
+
+/* ---------- contact ---------- */
+.rx-contact-image {
+  right: auto;
+  width: 559px;
+}
+
+.rx-contact-title {
+  position: absolute;
+  left: 570px;
+  top: 34px;
+  width: 362px;
+}
+
+.slidev-layout.rx-contact h1 {
+  color: var(--rx-turquoise);
+}
+
+.rx-contact-card {
+  position: absolute;
+  left: 634px;
+  top: 244px;
+  width: 298px;
+}
+
+.rx-contact-name {
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.rx-contact-position {
+  font-size: 12px;
+  line-height: 24px;
+}
+
+.rx-contact-lines {
+  margin-top: 16px;
+}
+
+.rx-contact-line {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  height: 23px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.rx-contact-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  background: var(--rx-turquoise);
+  color: #000;
+  font-size: 12px;
+}
+
+/* ---------- end ---------- */
+.rx-end-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.rx-end-logo {
+  width: 534px;
+  height: 147px;
+}
+
+.rx-end-logo.rx-end-icon {
+  width: 312px;
+  height: 134px;
+}
+
+.rx-end-text {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.rx-end-text:empty {
+  display: none;
+}

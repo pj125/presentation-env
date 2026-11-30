@@ -1,0 +1,234 @@
+/*
+ * Rosenxt base styles. The canvas is 960 x 540 (see package.json), which is
+ * the PowerPoint master's 13.33in x 7.5in in points, so sizes/positions below
+ * are the master's values in pt.
+ */
+:root {
+  --rx-purple: #32005a;
+  --rx-turquoise: #50dce1;
+  --rx-black: #1d211c;
+  --rx-grey: #5c6062;
+  --rx-light: #d2d2d2;
+  --rx-silver: #bdbdbd;
+  --rx-yellow: #ffd800;
+  --rx-orange: #e15a00;
+  --rx-font-heading: 'Arial Black', 'Archivo Black', Arial, Arimo, sans-serif;
+  --rx-font-body: Arial, Arimo, 'Liberation Sans', Helvetica, sans-serif;
+  --slidev-theme-primary: var(--rx-purple);
+}
+
+.slidev-layout.rx {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  font-family: var(--rx-font-body);
+  font-size: 18px;
+  line-height: 1.25;
+  color: #000;
+  background: #fff;
+}
+
+.slidev-layout.rx h1,
+.slidev-layout.rx h2 {
+  font-family: var(--rx-font-heading);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.slidev-layout.rx h1 {
+  font-size: 28px;
+}
+
+.slidev-layout.rx h2 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.slidev-layout.rx h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.slidev-layout.rx h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.slidev-layout.rx p {
+  margin: 0 0 6px;
+  line-height: 1.25;
+}
+
+.slidev-layout.rx ul,
+.slidev-layout.rx ol {
+  margin: 0 0 6px;
+  padding: 0;
+}
+
+.slidev-layout.rx ul {
+  list-style: none;
+}
+
+.slidev-layout.rx li {
+  position: relative;
+  margin: 0 0 6px;
+  padding-left: 14px;
+  line-height: 1.25;
+}
+
+.slidev-layout.rx ul > li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--rx-purple);
+}
+
+.slidev-layout.rx ol {
+  list-style: none;
+  counter-reset: rx-ol;
+}
+
+.slidev-layout.rx ol > li {
+  counter-increment: rx-ol;
+  padding-left: 28px;
+}
+
+.slidev-layout.rx ol > li::before {
+  content: counter(rx-ol, decimal-leading-zero) '.';
+  position: absolute;
+  left: 0;
+  color: var(--rx-purple);
+}
+
+.slidev-layout.rx li li {
+  font-size: 14px;
+}
+
+.slidev-layout.rx li > ul,
+.slidev-layout.rx li > ol {
+  margin-top: 6px;
+}
+
+.slidev-layout.rx li li li {
+  font-size: 12px;
+}
+
+.slidev-layout.rx a {
+  color: var(--rx-purple);
+  border-bottom: 1px solid currentColor;
+}
+
+.slidev-layout.rx strong,
+.slidev-layout.rx b {
+  font-weight: 700;
+}
+
+.slidev-layout.rx blockquote {
+  margin: 0 0 6px;
+  padding: 4px 0 4px 14px;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-left: 3px solid var(--rx-turquoise);
+  border-radius: 0;
+  font-size: 18px;
+}
+
+.slidev-layout.rx table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.slidev-layout.rx th {
+  font-weight: 700;
+  border-bottom: 2px solid var(--rx-turquoise);
+}
+
+.slidev-layout.rx tr {
+  border-bottom: 1px solid var(--rx-light);
+}
+
+.slidev-layout.rx td,
+.slidev-layout.rx th {
+  padding: 6px 8px;
+}
+
+.slidev-layout.rx pre {
+  font-size: 12px;
+}
+
+.slidev-layout.rx :not(pre) > code {
+  padding: 0 4px;
+  font-size: 0.9em;
+  color: inherit;
+  background: rgb(128 128 128 / 0.18);
+  border-radius: 2px;
+}
+
+/* Background variants */
+.slidev-layout.rx.rx-bg-black {
+  background: var(--rx-black);
+  color: #fff;
+}
+
+.slidev-layout.rx.rx-bg-purple {
+  background: var(--rx-purple);
+  color: #fff;
+}
+
+.slidev-layout.rx.rx-bg-turquoise {
+  background: var(--rx-turquoise);
+  color: #fff;
+}
+
+.slidev-layout.rx.rx-bg-image {
+  background: var(--rx-black);
+  color: #fff;
+}
+
+.slidev-layout.rx:is(.rx-bg-black, .rx-bg-purple, .rx-bg-image) a,
+.slidev-layout.rx:is(.rx-bg-black, .rx-bg-purple, .rx-bg-image) :is(ul, ol) > li::before {
+  color: var(--rx-turquoise);
+}
+
+.slidev-layout.rx.rx-bg-turquoise a,
+.slidev-layout.rx.rx-bg-turquoise :is(ul, ol) > li::before {
+  color: #fff;
+}
+
+/* Full-bleed photo with the master's dark gradient layer (bottom-left) */
+.rx-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.rx-photo.rx-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(10deg, rgb(0 0 0 / 0.81) 0%, rgb(0 0 0 / 0) 78%);
+}
+
+/* Standard title + body area of content slides */
+.rx-content {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 34px;
+  bottom: 43px;
+  display: flex;
+  flex-direction: column;
+}
+
+.rx-content > h1:first-child {
+  min-height: 34px;
+  margin-bottom: 51px;
+}
