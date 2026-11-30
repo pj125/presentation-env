@@ -42,11 +42,23 @@ and VS Code needs to be installed on the host.
 
 `scripts/slidev.sh` does the same on Linux/macOS.
 
+The dev server is only reachable from this machine. To share it on the LAN,
+set a password first; it is required to open the presenter view:
+
+```powershell
+$env:SLIDEV_REMOTE_PASSWORD = 'choose-a-password'; .\scripts\slidev.ps1
+```
+
+```sh
+SLIDEV_REMOTE_PASSWORD='choose-a-password' ./scripts/slidev.sh
+```
+
 ## npm scripts
 
 | Script                | Description                       |
 | --------------------- | --------------------------------- |
 | `npm run dev`         | Dev server with live reload       |
+| `npm run dev:lan`     | Dev server for the LAN, protected by `SLIDEV_REMOTE_PASSWORD` |
 | `npm run build`       | Build a static SPA into `dist/`   |
 | `npm run export`      | Export to PDF (headless Chromium) |
 | `npm run export:pptx` | Export to PowerPoint              |

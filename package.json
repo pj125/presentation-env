@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "slidev --open false",
+    "dev:lan": "slidev --open false --remote=\"${SLIDEV_REMOTE_PASSWORD:?set SLIDEV_REMOTE_PASSWORD}\"",
     "build": "slidev build",
     "export": "slidev export",
     "export:pptx": "slidev export --format pptx"
