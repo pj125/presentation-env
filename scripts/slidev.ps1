@@ -28,10 +28,11 @@ $run = switch ($Task) {
     'build' { 'npm run build' }
     default { "npx playwright install chromium && npm run $Task" }
 }
+$ports = if ($Task -eq 'dev') { '-p', "${Port}:${Port}" } else { @() }
 
 podman run --rm -it `
-    --userns=keep-id --security-opt label=disable --user node `
-    -p "${Port}:${Port}" `
+    '--userns=keep-id:uid=1000,gid=1000' --security-opt label=disable --user node `
+    $ports `
     -e SLIDEV_WATCH_POLLING=true `
     -v "${root}:/workspace" `
     -v "$name-node_modules:/workspace/node_modules" `

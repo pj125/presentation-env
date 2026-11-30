@@ -5,7 +5,7 @@
   },
   // Podman rootless: map the host user to the container's `node` user (uid 1000)
   // so files written to the workspace keep the right ownership.
-  "runArgs": ["--userns=keep-id", "--security-opt=label=disable"],
+  "runArgs": ["--userns=keep-id:uid=1000,gid=1000", "--security-opt=label=disable"],
   "containerUser": "node",
   "remoteUser": "node",
   "updateRemoteUserUID": false,

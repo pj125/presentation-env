@@ -12,8 +12,9 @@ image="localhost/$name-slidev"
 podman build -t "$image" -f "$root/.devcontainer/Dockerfile" "$root/.devcontainer"
 
 setup='sudo chown node:node node_modules ~/.cache/ms-playwright && { [ node_modules/.package-lock.json -nt package-lock.json ] || npm ci; }'
+ports=()
 case "$task" in
-  dev) run="npm run dev -- --remote --port $port" ;;
+  dev) run="npm run dev -- --remote --port $port"; ports=(-p "$port:$port") ;;
   shell) run="bash" ;;
   build) run="npm run build" ;;
   export|export:pptx) run="npx playwright install chromium && npm run $task" ;;
@@ -21,8 +22,8 @@ case "$task" in
 esac
 
 exec podman run --rm -it \
-  --userns=keep-id --security-opt label=disable --user node \
-  -p "$port:$port" \
+  --userns=keep-id:uid=1000,gid=1000 --security-opt label=disable --user node \
+  ${ports[@]+"${ports[@]}"} \
   -e SLIDEV_WATCH_POLLING=true \
   -v "$root:/workspace" \
   -v "$name-node_modules:/workspace/node_modules" \

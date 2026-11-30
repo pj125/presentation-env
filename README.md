@@ -8,6 +8,7 @@ and VS Code needs to be installed on the host.
 ## Prerequisites
 
 - [Podman Desktop](https://podman-desktop.io/) with a running Podman machine
+  (Podman 4.3 or newer)
 - VS Code with the **Dev Containers** extension, configured for Podman in your
   *user* settings:
 
