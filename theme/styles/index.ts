@@ -1,0 +1,6 @@
+import '@fontsource/archivo-black'
+import '@fontsource/arimo/400.css'
+import '@fontsource/arimo/700.css'
+import '@slidev/client/styles/layouts-base.css'
+import './base.css'
+import './layouts.css'
