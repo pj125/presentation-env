@@ -42,6 +42,18 @@ and VS Code needs to be installed on the host.
 
 `scripts/slidev.sh` does the same on Linux/macOS.
 
+Other decks live next to `slides.md` (e.g. [tdd-vs-bdd.md](tdd-vs-bdd.md)).
+Pass the file to Slidev inside the container:
+
+```sh
+npm run dev -- tdd-vs-bdd.md
+npm run export -- tdd-vs-bdd.md
+```
+
+A deck that has its own styles or demo code gets its own folder, for example
+[bdd-vs-tdd-kt/](bdd-vs-tdd-kt/README.md):
+`npm run dev -- bdd-vs-tdd-kt/slides.md`.
+
 The dev server is only reachable from this machine. To share it on the LAN,
 set a password first; it is required to open the presenter view:
 
